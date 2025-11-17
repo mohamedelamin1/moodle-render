@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: moodle
+    env: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: MOODLE_DBTYPE
+        value: pgsql
+      - key: MOODLE_DBHOST
+        fromDatabase:
+          name: moodle-db
+          property: host
+      - key: MOODLE_DBNAME
+        fromDatabase:
+          name: moodle-db
+          property: database
+      - key: MOODLE_DBUSER
+        fromDatabase:
+          name: moodle-db
+          property: user
+      - key: MOODLE_DBPASSWORD
+        fromDatabase:
+          name: moodle-db
+          property: password
+
+databases:
+  - name: moodle-db
+    plan: free
+    engine: postgres
+    version: 15
